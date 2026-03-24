@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose-primary: #E11D48;
+  --color-pink-soft: #FDA4AF;
+  --color-cream: #FFF1F2;
+  --color-plum: #7C3AED;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background-color: #FFF1F2;
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Safe area support for iOS notch / Dynamic Island */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 16px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 16px);
+}
+
+/* Prevent overscroll rubber-band on iOS */
+body {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Page animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideUp 0.3s ease-out forwards;
+}
+
+/* Pulse animation for feeling emoji */
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.pulse-gentle {
+  animation: gentlePulse 2.5s ease-in-out infinite;
+}
+
+/* Staggered fade-in for feed items */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-1 { animation: fadeIn 0.4s ease-out 0.05s both; }
+.stagger-2 { animation: fadeIn 0.4s ease-out 0.1s both; }
+.stagger-3 { animation: fadeIn 0.4s ease-out 0.15s both; }
+.stagger-4 { animation: fadeIn 0.4s ease-out 0.2s both; }
+.stagger-5 { animation: fadeIn 0.4s ease-out 0.25s both; }
+
+/* Bounce animation for success */
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.bounce-in {
+  animation: bounceIn 0.5s ease-out forwards;
+}
